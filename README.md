@@ -243,6 +243,104 @@ export const GENERATION_SETTINGS = {
 
 > 💡 After editing, restart the server (`Ctrl+C` then `pnpm dev`) to see changes.
 
+---
+
+## 🧪 Testing Your Endpoints
+
+Now that your server is running with ngrok, let's test it!
+
+### Quick Test (Free Endpoints)
+
+Test the free endpoints using curl:
+
+```bash
+# Replace with your ngrok URL
+NGROK_URL="https://your-ngrok-url.ngrok-free.app"
+
+# Test root endpoint
+curl "$NGROK_URL/"
+
+# Test config endpoint
+curl "$NGROK_URL/config"
+```
+
+Or use the provided test script:
+
+```bash
+# Make sure you have your ngrok URL
+./test-endpoint.sh https://your-ngrok-url.ngrok-free.app
+```
+
+### Testing Paid Endpoint
+
+The paid endpoint requires x402 payment. You have two options:
+
+#### Option 1: Using the TypeScript Test Script (Recommended)
+
+The test script uses `x402-fetch` which handles payments automatically:
+
+```bash
+# Test paid endpoint (requires wallet connection)
+tsx test-endpoint.ts paid https://your-ngrok-url.ngrok-free.app
+```
+
+This will:
+- Prompt you to connect your wallet
+- Process the $0.001 USDC payment
+- Make the API request
+- Show you the AI response
+
+#### Option 2: Using curl (Shows Payment Headers)
+
+```bash
+curl -X POST https://your-ngrok-url.ngrok-free.app/generate-text \
+  -H "Content-Type: application/json" \
+  -d '{"prompt": "Hello! Tell me a fun fact."}'
+```
+
+This will return a `402 Payment Required` response with payment headers, showing you what payment is needed.
+
+### Checking for Payments
+
+To verify that payments are being received:
+
+```bash
+# Check your wallet address for incoming payments
+tsx test-endpoint.ts check
+```
+
+This will:
+- Show your wallet address
+- Provide a block explorer link to view transactions
+- Explain how to check your balance
+
+**Manual Check:**
+1. Open your wallet (MetaMask, Coinbase Wallet, etc.)
+2. Switch to Base Sepolia network (for testnet) or Base (for mainnet)
+3. View your transaction history
+4. Look for incoming USDC transactions ($0.001 per API call)
+
+**Block Explorer:**
+- Testnet: [sepolia.basescan.org](https://sepolia.basescan.org)
+- Mainnet: [basescan.org](https://basescan.org)
+- Search for your wallet address to see all transactions
+
+### Test Script Commands
+
+The `test-endpoint.ts` script supports three commands:
+
+```bash
+# Test free endpoints (no payment needed)
+tsx test-endpoint.ts free <NGROK_URL>
+
+# Test paid endpoint (requires wallet & payment)
+tsx test-endpoint.ts paid <NGROK_URL>
+
+# Check for payments (shows wallet info)
+tsx test-endpoint.ts check
+```
+
+---
 
 ## 📚 Resources
 
